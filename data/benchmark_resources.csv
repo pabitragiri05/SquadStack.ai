@@ -1,0 +1,13 @@
+resource_id,resource_name,resource_type,resource_group,environment,owner_name,owner_email,sku,avg_cpu_percent,max_cpu_percent,attached_to,power_state,days_idle,monthly_cost_inr,tags
+BM-C01,vm-dev-unused-01,Virtual Machine,rg-dev,dev,Rohan K,rohan@bm.example,Standard_D4s_v3,1.1,2.3,subnet-dev,Running,55,14200.0,abandoned
+BM-C02,vm-test-runner-02,Virtual Machine,rg-test,test,Sneha J,sneha@bm.example,Standard_D2s_v3,3.4,12.0,subnet-test,Running,20,7600.0,24x7-test
+BM-C03,vm-staging-web-03,Virtual Machine,rg-stg,staging,Vikram M,vikram@bm.example,Standard_B4ms,4.1,14.5,subnet-stg,Running,18,11400.0,
+BM-C04,vm-prod-dr-node,Virtual Machine,rg-prod,prod,Ankit V,ankit@bm.example,Standard_E8s_v3,2.8,4.5,subnet-prod,Running,30,36000.0,dr-standby
+BM-C05,disk-orphan-dev-01,Managed Disk,rg-dev,dev,Rohan K,rohan@bm.example,Premium_SSD_P20,0.0,0.0,,Unattached,48,5400.0,
+BM-C06,disk-orphan-prod-02,Managed Disk,rg-prod,prod,Ankit V,ankit@bm.example,Premium_SSD_P20,0.0,0.0,,Unattached,25,5400.0,needs-snapshot
+BM-C07,pip-orphan-dev-01,Public IP,rg-net,dev,Deepak N,deepak@bm.example,Standard_Static,0.0,0.0,,Unattached,40,950.0,
+BM-C08,app-dev-preview,App Service,rg-dev,dev,Vikram M,vikram@bm.example,Standard_S2,1.8,6.0,rg-dev,Running,30,8000.0,
+BM-C09,vm-prod-batch-01,Virtual Machine,rg-prod,prod,Rajesh I,rajesh@bm.example,Standard_D8s_v3,3.8,86.0,subnet-prod,Running,0,28500.0,batch-payroll
+BM-C10,vm-prod-core-01,Virtual Machine,rg-prod,prod,Ankit V,ankit@bm.example,Standard_D4s_v3,48.0,79.0,subnet-prod,Running,0,14800.0,core
+BM-C11,disk-prod-attached,Managed Disk,rg-prod,prod,Ankit V,ankit@bm.example,Premium_SSD_P30,0.0,0.0,vm-prod-core-01,Attached,0,9800.0,
+BM-C12,vm-dev-deallocated,Virtual Machine,rg-dev,dev,Sneha J,sneha@bm.example,Standard_D2s_v3,0.0,0.0,subnet-dev,Deallocated,20,0.0,

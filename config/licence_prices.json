@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "description": "Sample Microsoft 365 licence prices and Azure FinOps savings factors for CloudSaver.",
+    "disclaimer": "SAMPLE DATA ONLY: Prices are illustrative monthly rates in INR for demo and simulation. Actual enterprise/CSP pricing changes over time; check Microsoft's official pricing portal or CSP rate card for live figures.",
+    "last_updated": "2026-12-01",
+    "currency": "INR",
+    "currency_symbol": "₹",
+    "usd_reference_rate": 84.0
+  },
+  "thresholds": {
+    "inactive_sign_in_days": 60,
+    "low_cpu_percent": 5.0,
+    "burst_peak_cpu_guard_percent": 50.0,
+    "zombie_vm_cpu_percent": 1.5,
+    "zombie_vm_idle_days": 45
+  },
+  "microsoft_365_skus": {
+    "Microsoft 365 E5": {
+      "monthly_inr": 4750.0,
+      "tier": "enterprise_premium",
+      "overlicensed_if_basic_only": true,
+      "recommended_basic_sku": "Exchange Online Plan 1"
+    },
+    "Microsoft 365 E3": {
+      "monthly_inr": 2990.0,
+      "tier": "enterprise_standard",
+      "overlicensed_if_basic_only": true,
+      "recommended_basic_sku": "Exchange Online Plan 1"
+    },
+    "Office 365 E3": {
+      "monthly_inr": 1910.0,
+      "tier": "office_enterprise",
+      "overlicensed_if_basic_only": true,
+      "recommended_basic_sku": "Exchange Online Plan 1"
+    },
+    "Microsoft 365 Business Premium": {
+      "monthly_inr": 1830.0,
+      "tier": "business_premium",
+      "overlicensed_if_basic_only": true,
+      "recommended_basic_sku": "Microsoft 365 Business Basic"
+    },
+    "Microsoft 365 Business Standard": {
+      "monthly_inr": 1040.0,
+      "tier": "business_standard",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": "Microsoft 365 Business Basic"
+    },
+    "Microsoft 365 Business Basic": {
+      "monthly_inr": 500.0,
+      "tier": "basic",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": null
+    },
+    "Exchange Online Plan 1": {
+      "monthly_inr": 330.0,
+      "tier": "email_only",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": null
+    },
+    "Microsoft 365 Copilot": {
+      "monthly_inr": 2500.0,
+      "tier": "addon",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": null
+    },
+    "Visio Plan 2": {
+      "monthly_inr": 1250.0,
+      "tier": "addon",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": null
+    },
+    "Project Plan 3": {
+      "monthly_inr": 2500.0,
+      "tier": "addon",
+      "overlicensed_if_basic_only": false,
+      "recommended_basic_sku": null
+    }
+  },
+  "basic_only_apps": [
+    "outlook",
+    "exchange online",
+    "mail",
+    "outlook web",
+    "none"
+  ],
+  "cloud_savings_factors": {
+    "orphaned_disk_delete_pct": 1.0,
+    "unattached_public_ip_release_pct": 1.0,
+    "zombie_nonprod_vm_decommission_pct": 1.0,
+    "idle_nonprod_vm_auto_shutdown_pct": 0.65,
+    "idle_prod_vm_rightsize_pct": 0.50,
+    "idle_app_service_downgrade_pct": 0.60
+  }
+}

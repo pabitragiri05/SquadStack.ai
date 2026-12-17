@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65.5"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudsaver"
+version = "1.0.0"
+description = "CloudSaver: AI-assisted Microsoft 365 & Azure FinOps Optimization Agent with LangGraph HITL and RAG"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

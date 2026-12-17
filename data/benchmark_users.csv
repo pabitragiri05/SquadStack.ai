@@ -1,0 +1,19 @@
+user_id,full_name,email,department,job_title,employment_status,manager_name,manager_email,licence_sku,last_sign_in_date,apps_used,vip_flag,tags
+BM-U01,Asha Nair,asha.nair@bm.example,Sales,Sales Executive,Departed,Nidhi Kapoor,nidhi@bm.example,Microsoft 365 E3,2026-10-24,"Outlook, Teams",False,offboarded
+BM-U02,Karan Malhotra,karan.m@bm.example,Engineering,QA Engineer,Departed,Ankit Verma,ankit@bm.example,Microsoft 365 Business Premium,2026-10-07,"Outlook, Teams",False,
+BM-U03,Ritu Sharma,ritu.s@bm.example,Finance,Finance Controller,Departed,Rajesh Iyer,rajesh@bm.example,Microsoft 365 E5,2026-09-09,"Outlook, Excel",False,legal-hold
+BM-U04,Mohit Jain,mohit.j@bm.example,Operations,Ops Analyst,Active,Deepak Nair,deepak@bm.example,Microsoft 365 E3,2026-09-21,"Outlook, Teams",False,
+BM-U05,Nisha Patel,nisha.p@bm.example,Marketing,Brand Associate,Active,Simran Gill,simran@bm.example,Office 365 E3,2026-08-20,Outlook,False,
+BM-U06,Meera Deshmukh,meera.d@bm.example,Executive,CEO's Executive Assistant,Active,CEO,ceo@bm.example,Microsoft 365 E5,2026-09-27,"Outlook, Teams",True,executive-office
+BM-U07,Tarun Gupta,tarun.g@bm.example,Sales,Regional Lead,Active,Nidhi Kapoor,nidhi@bm.example,Microsoft 365 E5,2026-12-04,Outlook,False,
+BM-U08,Divya Menon,divya.m@bm.example,HR,HR Generalist,Active,Kavita Menon,kavita@bm.example,Microsoft 365 E3,2026-11-30,Exchange Online,False,
+BM-U09,Sandeep Rao,sandeep.r@bm.example,Operations,Logistics Lead,Active,Deepak Nair,deepak@bm.example,Office 365 E3,2026-11-26,Outlook,False,
+BM-U10,Priya Verma,priya.v@bm.example,Finance,AP Specialist,Active,Rajesh Iyer,rajesh@bm.example,Microsoft 365 Business Premium,2026-12-02,Outlook,False,
+BM-U11,Amit Kulkarni,amit.k@bm.example,Legal,General Counsel,Active,CEO,ceo@bm.example,Microsoft 365 E5,2026-12-05,Outlook,True,vip-legal
+BM-U12,Gaurav Desai,gaurav.d@bm.example,Operations,Field Inspector,Active,Deepak Nair,deepak@bm.example,Microsoft 365 E5,2026-12-03,"Outlook, Legacy-Viewer",False,
+BM-U13,Sneha Iyer,sneha.i@bm.example,Engineering,Backend Dev,Active,Ankit Verma,ankit@bm.example,Microsoft 365 E3,2026-11-23,"Outlook, Teams, SharePoint",False,
+BM-U14,Pooja Kapoor,pooja.k@bm.example,Marketing,Designer,Parental Leave,Simran Gill,simran@bm.example,Microsoft 365 E3,2026-09-14,"Outlook, Teams",False,hr-approved-leave
+BM-U15,svc-erp-sync,svc-erp-sync@bm.example,IT,Service Account,Active,Ankit Verma,ankit@bm.example,Microsoft 365 Business Basic,Never,Exchange Online,False,service-account
+BM-U16,Harish Bose,harish.b@bm.example,Sales,SDR,Active,Nidhi Kapoor,nidhi@bm.example,Microsoft 365 E3,2026-10-14,"Outlook, Teams",False,
+BM-U17,Ananya Reddy,ananya.r@bm.example,Engineering,Security Architect,Active,Ankit Verma,ankit@bm.example,Microsoft 365 E5,2026-12-06,"Outlook, Teams, Defender, Power BI",False,
+BM-U18,Ramesh Kulkarni,ramesh.audit@bm.example,Finance,Quarterly External Auditor,Active,Rajesh Iyer,rajesh@bm.example,Microsoft 365 Business Basic,2026-09-25,"Outlook, SharePoint",False,quarterly-contractor

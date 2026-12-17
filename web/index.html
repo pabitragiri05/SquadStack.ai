@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudSaver — FinOps &amp; Licensing Audit Instrument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Obsidian Command Faceplate -->
+  <header class="command-bar">
+    <div class="command-left">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <rect x="2" y="2" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 18.5L12.5 11.5L16.5 15L21 8.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="square" />
+          <circle cx="21" cy="8.5" r="2" fill="#10B981" />
+          <line x1="7" y1="21.5" x2="21" y2="21.5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-name">CLOUDSAVER <span class="brand-sep">//</span> <span class="brand-edition">FINOPS INSTRUMENT</span></div>
+        <div class="brand-meta">
+          <span id="headerEngineTag" class="mono-tag">OFFLINE POLICY ENGINE</span>
+          <span class="meta-dot"></span>
+          <span id="headerRunId" class="mono-tag muted">NO ACTIVE RUN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live LangGraph 6-Node Execution Rail -->
+    <nav class="pipeline-rail" aria-label="LangGraph execution pipeline">
+      <button class="pipe-node" data-step="analyze" data-target-view="overview" title="Deterministic pandas analysis">
+        <span class="pipe-num">01</span>
+        <span class="pipe-label">PANDAS</span>
+      </button>
+      <span class="pipe-connector"></span>
+      <button class="pipe-node" data-step="rag" data-target-view="findings" title="Policy-grounded RAG retrieval">
+        <span class="pipe-num">02</span>
+        <span class="pipe-label">RAG POLICY</span>
+      </button>
+      <span class="pipe-connector"></span>
+      <button class="pipe-node" data-step="plan" data-target-view="approval" title="3-Wave project planner">
+        <span class="pipe-num">03</span>
+        <span class="pipe-label">3-WAVE PLAN</span>
+      </button>
+      <span class="pipe-connector"></span>
+      <button class="pipe-node" data-step="gate" data-target-view="approval" title="LangGraph HITL interrupt gate">
+        <span class="pipe-num">04</span>
+        <span class="pipe-label">HITL GATE</span>
+      </button>
+      <span class="pipe-connector"></span>
+      <button class="pipe-node" data-step="dispatch" data-target-view="execution" title="Approval-gated emails & tasks">
+        <span class="pipe-num">05</span>
+        <span class="pipe-label">DISPATCH</span>
+      </button>
+      <span class="pipe-connector"></span>
+      <button class="pipe-node" data-step="ledger" data-target-view="execution" title="SQLite realized savings ledger">
+        <span class="pipe-num">06</span>
+        <span class="pipe-label">LEDGER</span>
+      </button>
+    </nav>
+
+    <div class="command-actions">
+      <div class="run-select-wrap">
+        <label for="savedRunsSelect" class="sr-only">Load saved audit run</label>
+        <select id="savedRunsSelect" class="cmd-select" title="Load a saved SQLite audit run">
+          <option value="">Saved runs…</option>
+        </select>
+      </div>
+      <button id="openDrawerBtn" class="cmd-btn cmd-ghost" type="button" title="Configure thresholds, CSV upload, and connectors">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="2" y1="4" x2="14" y2="4" /><circle cx="5.5" cy="4" r="1.5" fill="var(--cmd-bg)" />
+          <line x1="2" y1="8" x2="14" y2="8" /><circle cx="10.5" cy="8" r="1.5" fill="var(--cmd-bg)" />
+          <line x1="2" y1="12" x2="14" y2="12" /><circle cx="6.5" cy="12" r="1.5" fill="var(--cmd-bg)" />
+        </svg>
+        <span>Configure</span>
+      </button>
+      <button id="themeToggleBtn" class="cmd-btn cmd-ghost icon-only" type="button" title="Toggle Swiss Ledger / Carbon Terminal theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="8" r="5.5" />
+          <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" />
+        </svg>
+      </button>
+      <button id="runAuditBtn" class="cmd-btn cmd-primary" type="button">
+        <span class="btn-dot"></span>
+        <span id="runAuditBtnText">Run Audit Scan</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Architectural Workspace -->
+  <main class="workspace">
+    <!-- Asymmetric Hero Ledger Strip -->
+    <section class="ledger-hero" aria-label="Financial recovery ledger">
+      <div class="hero-primary">
+        <div class="eyebrow-row">
+          <span class="eyebrow">MONTHLY RECOVERABLE WASTE · DETERMINISTIC PANDAS MATH</span>
+          <span id="runStatusBadge" class="status-pill status-idle">READY</span>
+        </div>
+        <div class="hero-figure-row">
+          <div class="hero-amount-wrap">
+            <span id="heroPlannedMonthly" class="hero-amount">₹0</span>
+            <span class="hero-unit">/mo</span>
+          </div>
+          <div class="hero-subfigures">
+            <div class="subfig">
+              <span class="subfig-label">Annualized Projection</span>
+              <span id="heroPlannedAnnual" class="subfig-val">₹0/yr</span>
+            </div>
+            <div class="subfig">
+              <span class="subfig-label">Share of Total Spend</span>
+              <span id="heroWastePct" class="subfig-val">0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precision Stacked Realization Bar -->
+        <div class="realization-block">
+          <div class="realization-header">
+            <span class="mono-label">SAVINGS REALIZATION PIPELINE</span>
+            <span id="realizationPctText" class="mono-label">0% ACHIEVED OF PLANNED</span>
+          </div>
+          <div class="realization-track" role="img" aria-label="Savings realization progress bar">
+            <div id="barAchieved" class="realization-seg seg-achieved" style="width: 0%"></div>
+            <div id="barApproved" class="realization-seg seg-approved" style="width: 0%"></div>
+            <div id="barPending" class="realization-seg seg-pending" style="width: 0%"></div>
+          </div>
+          <div class="realization-legend">
+            <span class="leg-item"><i class="swatch sw-achieved"></i>Achieved <strong id="legAchieved">₹0</strong></span>
+            <span class="leg-item"><i class="swatch sw-approved"></i>Approved Pending <strong id="legApproved">₹0</strong></span>
+            <span class="leg-item"><i class="swatch sw-pending"></i>Unapproved Waste <strong id="legPending">₹0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Precision Telemetry Cells -->
+      <div class="hero-telemetry">
+        <div class="tele-cell">
+          <div class="tele-head">
+            <span class="tele-index">01</span>
+            <span class="tele-title">TOTAL MONTHLY SPEND</span>
+          </div>
+          <div id="kpiTotalSpend" class="tele-value">₹0</div>
+          <div id="kpiScopeMeta" class="tele-foot">0 M365 users · 0 Azure resources</div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-head">
+            <span class="tele-index">02</span>
+            <span class="tele-title">WASTEFUL ITEMS FLAGGED</span>
+          </div>
+          <div id="kpiFindingsCount" class="tele-value">0 items</div>
+          <div id="kpiFindingsSplit" class="tele-foot">0 licences · 0 cloud resources</div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-head">
+            <span class="tele-index">03</span>
+            <span class="tele-title">HUMAN APPROVED</span>
+          </div>
+          <div id="kpiApprovedSaving" class="tele-value accent-cobalt">₹0/mo</div>
+          <div id="kpiApprovedCount" class="tele-foot">0 of 0 plan items approved</div>
+        </div>
+
+        <div class="tele-cell">
+          <div class="tele-head">
+            <span class="tele-index">04</span>
+            <span class="tele-title">ACHIEVED SO FAR (SQLITE)</span>
+          </div>
+          <div id="kpiAchievedSaving" class="tele-value accent-emerald">₹0/mo</div>
+          <div id="kpiCompletedTasks" class="tele-foot">0 remediation tasks completed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Navigation Tabs -->
+    <div class="view-nav-bar">
+      <div class="view-tabs" role="tablist" aria-label="Workspace views">
+        <button class="view-tab active" role="tab" data-view="overview" aria-selected="true">
+          <span class="tab-num">01</span>
+          <span class="tab-name">Overview &amp; Analytics</span>
+          <kbd class="tab-kbd">1</kbd>
+        </button>
+        <button class="view-tab" role="tab" data-view="findings" aria-selected="false">
+          <span class="tab-num">02</span>
+          <span class="tab-name">Findings &amp; RAG Dossier</span>
+          <span id="navFindingsBadge" class="tab-badge">0</span>
+          <kbd class="tab-kbd">2</kbd>
+        </button>
+        <button class="view-tab" role="tab" data-view="approval" aria-selected="false">
+          <span class="tab-num">03</span>
+          <span class="tab-name">Project Plan &amp; HITL Gate</span>
+          <span id="navGateBadge" class="tab-badge badge-idle">IDLE</span>
+          <kbd class="tab-kbd">3</kbd>
+        </button>
+        <button class="view-tab" role="tab" data-view="execution" aria-selected="false">
+          <span class="tab-num">04</span>
+          <span class="tab-name">Outbox &amp; Savings Tracker</span>
+          <span id="navTasksBadge" class="tab-badge">0</span>
+          <kbd class="tab-kbd">4</kbd>
+        </button>
+        <button class="view-tab" role="tab" data-view="benchmark" aria-selected="false">
+          <span class="tab-num">05</span>
+          <span class="tab-name">30-Row Accuracy &amp; Policy Q&amp;A</span>
+          <kbd class="tab-kbd">5</kbd>
+        </button>
+      </div>
+
+      <div class="nav-right-meta">
+        <span id="refDateMeta" class="mono-tag">REF: 2026-12-08</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: OVERVIEW & ANALYTICS -->
+    <section id="view-overview" class="view-panel active" role="tabpanel">
+      <div class="analytics-grid">
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">STAGE PROGRESSION</span>
+              <h2 class="sheet-title">Monthly Savings Pipeline</h2>
+            </div>
+            <span class="sheet-hint">Planned → Approved → Executed → Achieved</span>
+          </header>
+          <div id="chartPipeline" class="svg-chart-stage"></div>
+        </article>
+
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">RULE ATTRIBUTION · CLICK BAR TO INSPECT</span>
+              <h2 class="sheet-title">Waste by Detection Rule</h2>
+            </div>
+            <div class="inline-legend">
+              <span><i class="swatch sw-m365"></i>M365</span>
+              <span><i class="swatch sw-azure"></i>Azure</span>
+            </div>
+          </header>
+          <div id="chartCategories" class="svg-chart-stage"></div>
+        </article>
+
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">RISK-PHASED EXECUTION · CLICK WAVE TO APPROVE</span>
+              <h2 class="sheet-title">3-Wave Remediation Plan</h2>
+            </div>
+            <div class="inline-legend">
+              <span><i class="swatch sw-low"></i>LOW</span>
+              <span><i class="swatch sw-med"></i>MEDIUM</span>
+              <span><i class="swatch sw-high"></i>HIGH</span>
+            </div>
+          </header>
+          <div id="chartWaves" class="svg-chart-stage"></div>
+        </article>
+
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">COST CENTER &amp; ENVIRONMENT ALLOCATION</span>
+              <h2 class="sheet-title">Savings Share by Dept / Env</h2>
+            </div>
+            <span class="sheet-hint">Hover slice to isolate</span>
+          </header>
+          <div id="chartDonut" class="svg-chart-stage donut-stage"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FINDINGS & RAG DOSSIER -->
+    <section id="view-findings" class="view-panel" role="tabpanel">
+      <div class="split-workbench">
+        <!-- Left Ledger Pane -->
+        <div class="workbench-list sheet-card">
+          <div class="filter-toolbar">
+            <div class="pill-group" id="riskFilterGroup" aria-label="Filter by risk">
+              <button class="filter-pill active" data-risk="ALL">All Risk</button>
+              <button class="filter-pill" data-risk="LOW">Low</button>
+              <button class="filter-pill" data-risk="MEDIUM">Medium</button>
+              <button class="filter-pill" data-risk="HIGH">High</button>
+            </div>
+
+            <div class="pill-group" id="domainFilterGroup" aria-label="Filter by domain">
+              <button class="filter-pill active" data-domain="ALL">All</button>
+              <button class="filter-pill" data-domain="user_licence">M365</button>
+              <button class="filter-pill" data-domain="cloud_resource">Azure</button>
+            </div>
+
+            <select id="categoryFilterSelect" class="compact-select" aria-label="Filter by rule category">
+              <option value="ALL">All Categories</option>
+            </select>
+
+            <div class="search-box">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="7" cy="7" r="4.5" />
+                <line x1="10.5" y1="10.5" x2="14" y2="14" />
+              </svg>
+              <input id="findingsSearchInput" type="search" placeholder="Search name, ID, CEO, vm-prod, SKU…" />
+            </div>
+
+            <button id="clearFiltersBtn" class="preset-btn subtle" type="button" hidden>Reset</button>
+          </div>
+
+          <div class="table-meta-bar">
+            <span id="findingsShowingCount" class="mono-label">SHOWING 0 OF 0 FINDINGS</span>
+            <span class="mono-label muted">USE ↑ / ↓ KEYS · CLICK ROW FOR DOSSIER</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ledger-table" id="findingsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Entity &amp; Dept/Env</th>
+                  <th>SKU / Resource</th>
+                  <th>Risk</th>
+                  <th class="num-col">Saving / mo</th>
+                  <th>Target Action</th>
+                </tr>
+              </thead>
+              <tbody id="findingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Sticky Forensic Dossier -->
+        <aside class="workbench-detail sheet-card" id="findingDossier">
+          <div class="empty-dossier">Select any finding to inspect deterministic math, evidence telemetry, and RAG policy citations.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PROJECT PLAN & LANGGRAPH HITL GATE -->
+    <section id="view-approval" class="view-panel" role="tabpanel">
+      <div id="hitlBanner" class="gate-banner gate-paused">
+        <div class="gate-banner-copy">
+          <span id="gateBannerChip" class="gate-chip">LANGGRAPH INTERRUPT() ACTIVE</span>
+          <p id="gateBannerText">
+            Workflow is paused before external actions. Zero owner emails have been drafted and zero tasks have been written to SQLite. Select approved items below to resume execution.
+          </p>
+        </div>
+        <div class="gate-banner-actions">
+          <button class="preset-btn" data-preset="wave1" type="button">Pre-Select Wave 1 Quick Wins</button>
+          <button class="preset-btn" data-preset="wave1_2" type="button">Select Wave 1 + Wave 2</button>
+          <button class="preset-btn" data-preset="all" type="button">Select All</button>
+          <button class="preset-btn subtle" data-preset="none" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="sheet-card">
+        <div class="approval-toolbar">
+          <div class="pill-group" id="waveFilterGroup">
+            <button class="filter-pill active" data-wave="ALL">All Waves</button>
+            <button class="filter-pill" data-wave="1">Wave 1 · Quick Wins (3d)</button>
+            <button class="filter-pill" data-wave="2">Wave 2 · Right-Sizing (7d)</button>
+            <button class="filter-pill" data-wave="3">Wave 3 · Policy-Gated (14d)</button>
+          </div>
+          <span id="approvalFilterMeta" class="mono-label muted">0 ITEMS IN VIEW</span>
+        </div>
+
+        <div class="table-scroll approval-scroll">
+          <table class="ledger-table" id="planTable">
+            <thead>
+              <tr>
+                <th class="chk-col">
+                  <input type="checkbox" id="toggleVisibleCheck" title="Toggle visible items" />
+                </th>
+                <th>Rank</th>
+                <th>Plan ID</th>
+                <th>Wave &amp; SLA</th>
+                <th>Risk</th>
+                <th>Entity &amp; Action</th>
+                <th>Owner</th>
+                <th class="num-col">Saving / mo</th>
+                <th>Decision Note</th>
+              </tr>
+            </thead>
+            <tbody id="planTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Execution Dock -->
+      <div class="execution-dock">
+        <div class="dock-stats">
+          <span class="mono-label">SELECTED FOR EXECUTION</span>
+          <div class="dock-numbers">
+            <strong id="dockSelectedCount">0</strong> of <span id="dockTotalCount">0</span> items
+            <span class="dock-sep">·</span>
+            <strong id="dockSelectedSaving" class="accent-emerald">₹0/mo</strong>
+          </div>
+        </div>
+        <button id="executeApprovedBtn" class="cmd-btn cmd-execute" type="button" disabled>
+          <span>Approve Selected &amp; Resume LangGraph</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="3" y1="8" x2="13" y2="8" />
+            <polyline points="9 4 13 8 9 12" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: OWNER OUTBOX & SQLITE SAVINGS TRACKER -->
+    <section id="view-execution" class="view-panel" role="tabpanel">
+      <div class="execution-grid">
+        <!-- Left: Approval-Gated Email Outbox -->
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">APPROVAL-GATED DISPATCH OUTBOX</span>
+              <h2 class="sheet-title">Owner Confirmation Emails</h2>
+            </div>
+            <span id="outboxCountTag" class="mono-tag">0 EMAILS</span>
+          </header>
+          <div id="emailOutboxList" class="outbox-list"></div>
+        </article>
+
+        <!-- Right: SQLite Remediation Tasks & Realized Savings -->
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">SQLITE REALIZED SAVINGS TRACKER</span>
+              <h2 class="sheet-title">Remediation Tasks</h2>
+            </div>
+            <div class="task-bulk-actions">
+              <button id="completeWave1Btn" class="preset-btn" type="button">Complete Wave 1</button>
+              <button id="completeAllTasksBtn" class="preset-btn primary-tint" type="button">Complete All</button>
+            </div>
+          </header>
+
+          <div class="task-progress-strip">
+            <div class="task-progress-labels">
+              <span id="tasksProgressLabel" class="mono-label">0 / 0 COMPLETED</span>
+              <span id="tasksRealizedLabel" class="mono-label accent-emerald">REALIZED: ₹0/MO</span>
+            </div>
+            <div class="task-progress-bar">
+              <div id="tasksProgressFill" class="task-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="tasksTrackerList" class="tasks-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 5: 30-ROW BENCHMARK & POLICY Q&A -->
+    <section id="view-benchmark" class="view-panel" role="tabpanel">
+      <div class="benchmark-stack">
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">LABELED GROUND-TRUTH VALIDATION (18 M365 + 12 AZURE)</span>
+              <h2 class="sheet-title">30-Row Accuracy Benchmark</h2>
+            </div>
+            <button id="runBenchmarkBtn" class="preset-btn primary-tint" type="button">Run 30-Row Benchmark</button>
+          </header>
+
+          <div id="benchmarkHeadlineBar" class="benchmark-headline">
+            Click <strong>Run 30-Row Benchmark</strong> or wait for automatic verification…
+          </div>
+
+          <div class="benchmark-metrics">
+            <div class="bm-stat"><span class="bm-k">Caught (TP)</span><strong id="bmTP">—</strong></div>
+            <div class="bm-stat"><span class="bm-k">Wrongly Flagged (FP)</span><strong id="bmFP">—</strong></div>
+            <div class="bm-stat"><span class="bm-k">Recall</span><strong id="bmRecall">—</strong></div>
+            <div class="bm-stat"><span class="bm-k">Precision</span><strong id="bmPrecision">—</strong></div>
+            <div class="bm-stat"><span class="bm-k">Risk Match on TP</span><strong id="bmRiskMatch">—</strong></div>
+          </div>
+
+          <div class="benchmark-layout">
+            <!-- Interactive 2x2 Confusion Matrix -->
+            <div class="confusion-panel">
+              <div class="mono-label">CONFUSION MATRIX · CLICK CELL TO FILTER</div>
+              <div class="cm-grid">
+                <div class="cm-corner"></div>
+                <div class="cm-col-head">Predicted Waste</div>
+                <div class="cm-col-head">Predicted Healthy</div>
+
+                <div class="cm-row-head">Actual Waste</div>
+                <button class="cm-cell cm-tp" data-outcome="TP" type="button">
+                  <span class="cm-code">TP</span>
+                  <strong id="cmTPVal">0</strong>
+                  <span class="cm-desc">Caught Waste</span>
+                </button>
+                <button class="cm-cell cm-fn" data-outcome="FN" type="button">
+                  <span class="cm-code">FN</span>
+                  <strong id="cmFNVal">0</strong>
+                  <span class="cm-desc">Missed Waste</span>
+                </button>
+
+                <div class="cm-row-head">Actual Healthy</div>
+                <button class="cm-cell cm-fp" data-outcome="FP" type="button">
+                  <span class="cm-code">FP</span>
+                  <strong id="cmFPVal">0</strong>
+                  <span class="cm-desc">False Flag</span>
+                </button>
+                <button class="cm-cell cm-tn" data-outcome="TN" type="button">
+                  <span class="cm-code">TN</span>
+                  <strong id="cmTNVal">0</strong>
+                  <span class="cm-desc">Protected Healthy</span>
+                </button>
+              </div>
+              <button id="cmResetFilterBtn" class="preset-btn subtle full-w" type="button">Show All 30 Rows</button>
+            </div>
+
+            <!-- 30-Row Comparison Table -->
+            <div class="table-scroll benchmark-scroll">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Entity</th>
+                    <th>Outcome</th>
+                    <th>Expected</th>
+                    <th>Predicted</th>
+                    <th>Risk Match</th>
+                    <th>Edge-Case Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmarkTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- RAG Policy Advisor -->
+        <article class="sheet-card">
+          <header class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">TF-IDF + KEYWORD RAG OVER KNOWLEDGE_BASE/*.MD</span>
+              <h2 class="sheet-title">IT Governance &amp; FinOps Policy Assistant</h2>
+            </div>
+            <span id="policyModeTag" class="mono-tag">READY</span>
+          </header>
+
+          <div class="qa-prompts">
+            <button class="qa-chip" type="button" data-q="What should we do before touching the CEO's assistant's licence or a low-CPU prod server?">CEO assistant &amp; prod VM rules</button>
+            <button class="qa-chip" type="button" data-q="Can we delete an unattached production disk without a snapshot?">Unattached prod disk snapshot rule</button>
+            <button class="qa-chip" type="button" data-q="How should we handle a burst batch VM with 3% avg CPU and 88% peak CPU?">Burst batch VM guard</button>
+            <button class="qa-chip" type="button" data-q="What is the approval tier when monthly savings exceed 25,000 INR?">Tier 3 escalation threshold</button>
+          </div>
+
+          <form id="policyQaForm" class="qa-form">
+            <input
+              id="policyQaInput"
+              type="text"
+              value="What should we do before touching the CEO's assistant's licence or a low-CPU prod server?"
+              placeholder="Ask any question about CloudSaver IT governance or FinOps escalation policies…"
+            />
+            <button id="policyQaSubmitBtn" class="cmd-btn cmd-primary" type="submit">Query Policy RAG</button>
+          </form>
+
+          <div id="policyQaOutput" class="qa-output">
+            <div class="qa-placeholder">Submit a question or click a preset above to retrieve policy-grounded guidance and citations.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Configuration & CSV Upload Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="configDrawer" class="config-drawer" aria-label="Audit configuration" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="sheet-eyebrow">AUDIT CONFIGURATION &amp; CONNECTORS</span>
+        <h2 class="drawer-title">Scan Parameters &amp; Data Sources</h2>
+      </div>
+      <button id="closeDrawerBtn" class="cmd-btn cmd-ghost icon-only" type="button" aria-label="Close configuration">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="3" y1="3" x2="13" y2="13" />
+          <line x1="13" y1="3" x2="3" y2="13" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cfg-section">
+        <label class="cfg-label">Data Source Mode</label>
+        <div class="segmented-control segmented-3" id="dataModeGroup">
+          <button class="seg-btn active" type="button" data-mode="sample">Demo (M365 + Azure)</button>
+          <button class="seg-btn" type="button" data-mode="cloud_sample">Azure Cloud Only</button>
+          <button class="seg-btn" type="button" data-mode="upload">Upload CSV(s)</button>
+        </div>
+
+        <div id="uploadDropzones" class="upload-box" hidden>
+          <div class="file-drop">
+            <label for="cloudCsvInput">Azure / Cloud Resources CSV</label>
+            <input id="cloudCsvInput" type="file" accept=".csv" />
+          </div>
+          <div class="file-drop">
+            <label for="usersCsvInput">Users &amp; M365 Licences CSV (Optional)</label>
+            <input id="usersCsvInput" type="file" accept=".csv" />
+          </div>
+          <div class="template-links">
+            <a href="/api/templates/cloud" download>Download Cloud CSV Template</a>
+            <a href="/api/templates/users" download>Download Users CSV Template</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="slider-row">
+          <label for="inactiveDaysRange">Inactive Sign-in Threshold</label>
+          <span id="inactiveDaysValue" class="mono-tag">60 days</span>
+        </div>
+        <input id="inactiveDaysRange" type="range" min="30" max="120" step="5" value="60" />
+
+        <div class="slider-row" style="margin-top: 14px;">
+          <label for="lowCpuRange">Low CPU Threshold</label>
+          <span id="lowCpuValue" class="mono-tag">5.0%</span>
+        </div>
+        <input id="lowCpuRange" type="range" min="1" max="15" step="0.5" value="5.0" />
+
+        <div class="field-row" style="margin-top: 14px;">
+          <label for="refDateInput">Audit Reference Date</label>
+          <input id="refDateInput" type="date" value="2026-12-08" />
+        </div>
+
+        <label class="toggle-row" style="margin-top: 14px;">
+          <input id="forceOfflineCheck" type="checkbox" checked />
+          <span>Force Offline Policy Engine (fast, zero-API deterministic RAG)</span>
+        </label>
+        <p id="detectedProviderNote" class="cfg-note">Detected provider: checking…</p>
+      </div>
+
+      <div class="cfg-section">
+        <label class="cfg-label">Connector Architecture (cloudsaver/connectors.py)</label>
+        <div class="connector-card">
+          <div class="conn-row"><span class="conn-dot active"></span><strong>CSVConnector</strong><span>Active for local &amp; uploaded exports</span></div>
+          <div class="conn-row"><span class="conn-dot"></span><strong>MicrosoftGraphConnector</strong><span>Blueprint ready (User.Read.All, Reports.Read.All)</span></div>
+          <div class="conn-row"><span class="conn-dot"></span><strong>AzureCostManagementConnector</strong><span>Blueprint ready (Cost Management + Monitor API)</span></div>
+        </div>
+      </div>
+
+      <p id="pricingDisclaimer" class="cfg-disclaimer"></p>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="drawerRunScanBtn" class="cmd-btn cmd-primary full-w" type="button">Apply &amp; Run Audit Scan</button>
+    </div>
+  </aside>
+
+  <!-- Floating Interactive Tooltip & Toast Layer -->
+  <div id="chartTooltip" class="chart-tooltip" hidden></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

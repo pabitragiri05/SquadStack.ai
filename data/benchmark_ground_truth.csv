@@ -1,0 +1,31 @@
+entity_id,entity_name,entity_type,expected_is_waste,expected_category,expected_risk,expected_saving_inr,notes
+BM-U01,Asha Nair,user_licence,True,licence_departed,LOW,2990.0,Departed employee still paying E3
+BM-U02,Karan Malhotra,user_licence,True,licence_departed,LOW,1830.0,Departed employee still paying Business Premium
+BM-U03,Ritu Sharma,user_licence,True,licence_departed,HIGH,4750.0,Departed employee on Legal Hold -> HIGH risk
+BM-U04,Mohit Jain,user_licence,True,licence_dormant,MEDIUM,2990.0,Active employee dormant 78 days
+BM-U05,Nisha Patel,user_licence,True,licence_dormant,LOW,1910.0,Active employee dormant 110 days (>90d -> LOW)
+BM-U06,Meera Deshmukh,user_licence,True,licence_dormant,HIGH,4750.0,CEO's Executive Assistant -> Policy requires HIGH risk
+BM-U07,Tarun Gupta,user_licence,True,licence_overlicensed,MEDIUM,4420.0,E5 downgraded to Exchange Online Plan 1 (4750-330)
+BM-U08,Divya Menon,user_licence,True,licence_overlicensed,MEDIUM,2660.0,E3 downgraded to Exchange Online Plan 1 (2990-330)
+BM-U09,Sandeep Rao,user_licence,True,licence_overlicensed,MEDIUM,1580.0,O365 E3 downgraded to Exchange Online Plan 1 (1910-330)
+BM-U10,Priya Verma,user_licence,True,licence_overlicensed,MEDIUM,1330.0,Business Premium downgraded to Business Basic (1830-500)
+BM-U11,Amit Kulkarni,user_licence,True,licence_overlicensed,HIGH,4420.0,VIP General Counsel on E5 email-only -> HIGH risk
+BM-U12,Gaurav Desai,user_licence,True,licence_overlicensed,MEDIUM,4420.0,Edge case: E5 user with custom unrecognized 'Legacy-Viewer' string
+BM-U13,Sneha Iyer,user_licence,False,none,NONE,0.0,Healthy active E3 collaboration user
+BM-U14,Pooja Kapoor,user_licence,False,none,NONE,0.0,Protected Parental Leave user (policy guard)
+BM-U15,svc-erp-sync,user_licence,False,none,NONE,0.0,Protected non-interactive service account
+BM-U16,Harish Bose,user_licence,False,none,NONE,0.0,Healthy active user at 55d (<60d threshold)
+BM-U17,Ananya Reddy,user_licence,False,none,NONE,0.0,Healthy E5 Security Architect using Defender + Power BI
+BM-U18,Ramesh Kulkarni,user_licence,False,none,NONE,0.0,Edge case: Quarterly external auditor signs in every ~75 days
+BM-C01,vm-dev-unused-01,cloud_resource,True,cloud_idle_vm,LOW,14200.0,"Abandoned dev zombie VM (<1.5% CPU, >=45d idle)"
+BM-C02,vm-test-runner-02,cloud_resource,True,cloud_idle_vm,MEDIUM,4940.0,24/7 test VM <5% CPU -> 65% auto-shutdown saving
+BM-C03,vm-staging-web-03,cloud_resource,True,cloud_idle_vm,MEDIUM,7410.0,24/7 staging VM <5% CPU -> 65% auto-shutdown saving
+BM-C04,vm-prod-dr-node,cloud_resource,True,cloud_idle_vm,HIGH,18000.0,"Prod DR standby VM -> HIGH risk, 50% right-size est."
+BM-C05,disk-orphan-dev-01,cloud_resource,True,cloud_orphaned_disk,LOW,5400.0,Unattached dev managed disk -> 100% saving
+BM-C06,disk-orphan-prod-02,cloud_resource,True,cloud_orphaned_disk,MEDIUM,5400.0,Unattached prod disk -> snapshot required (MEDIUM)
+BM-C07,pip-orphan-dev-01,cloud_resource,True,cloud_unattached_ip,LOW,950.0,Unattached static Public IP -> Quick Win
+BM-C08,app-dev-preview,cloud_resource,True,cloud_idle_app_service,MEDIUM,4800.0,Idle dev App Service (<5% CPU -> 60% saving)
+BM-C09,vm-prod-batch-01,cloud_resource,False,none,NONE,0.0,Protected burst batch VM (avg 3.8% but peak 86%)
+BM-C10,vm-prod-core-01,cloud_resource,False,none,NONE,0.0,Healthy production core VM (48% avg CPU)
+BM-C11,disk-prod-attached,cloud_resource,False,none,NONE,0.0,Healthy attached production OS/data disk
+BM-C12,vm-dev-deallocated,cloud_resource,False,none,NONE,0.0,Already deallocated dev VM (₹0 cost)
